@@ -38,7 +38,6 @@ User → React Frontend → Node.js/Express Backend → MongoDB
 | Orchestration | Kubernetes, KOPS |
 | Application | React.js, Node.js, Express.js |
 | Database | MongoDB |
-| Monitoring | Prometheus, Node Exporter, Grafana |
 
 ## AWS Infrastructure
 
@@ -47,7 +46,6 @@ User → React Frontend → Node.js/Express Backend → MongoDB
 | Jenkins-Machine | t2.large | 20 GB | CI/CD |
 | SonarQube-Server | t2.medium | 15 GB | Code analysis |
 | K8S-Workstation | t2.medium | 20 GB | Kubernetes management |
-| Monitoring-Server | t2.medium | 20 GB | Infrastructure monitoring |
 
 ### Kubernetes Cluster
 
@@ -144,30 +142,6 @@ Database verification uses the `todo` database and `tasks` collection.
 
 Prometheus and Grafana are deployed on a separate Monitoring EC2 instance.
 
-**Monitoring components:**
-
-- Prometheus collects infrastructure metrics.
-- Node Exporter exposes Linux host metrics.
-- Grafana visualizes metrics through dashboards.
-
-Node Exporter is configured on seven hosts:
-
-1. Monitoring Server
-2. Jenkins Machine
-3. SonarQube Server
-4. Kubernetes Workstation
-5. Kubernetes Control Plane
-6. Kubernetes Worker 1
-7. Kubernetes Worker 2
-
-Prometheus monitors its own endpoint and all seven Node Exporter endpoints, giving a total of eight targets.
-
-**Grafana Dashboard:** Node Exporter Full — Dashboard ID `1860`
-
-Metrics include CPU, memory, disk, network, system load and uptime.
-
-This implementation covers Linux host-level monitoring, not Kubernetes pod-level monitoring or application log monitoring.
-
 ## Project Verification
 
 - Jenkins Frontend and Backend pipelines executed.
@@ -181,8 +155,6 @@ This implementation covers Linux host-level monitoring, not Kubernetes pod-level
 - Frontend and Backend deployed on Kubernetes.
 - To-Do application accessed through NodePort.
 - Application records verified in MongoDB.
-- Prometheus targets reported `UP`.
-- Grafana dashboard displayed infrastructure metrics.
 
 ## Repository Structure
 
