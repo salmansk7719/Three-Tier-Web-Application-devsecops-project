@@ -138,10 +138,6 @@ The application is tested by creating To-Do tasks and verifying the stored recor
 
 Database verification uses the `todo` database and `tasks` collection.
 
-## Infrastructure Monitoring
-
-Prometheus and Grafana are deployed on a separate Monitoring EC2 instance.
-
 ## Project Verification
 
 - Jenkins Frontend and Backend pipelines executed.
