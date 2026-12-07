@@ -9,7 +9,6 @@ The project infrastructure is hosted on AWS EC2.
 | Jenkins-Machine | CI/CD pipeline execution |
 | SonarQube-Server | Frontend code analysis |
 | K8S-Workstation | Kubernetes cluster management using KOPS |
-| Monitoring-Server | Prometheus and Grafana |
 
 The Kubernetes cluster consists of one control plane and two worker nodes.
 
@@ -113,30 +112,6 @@ Database verification:
 - Database: `todo`
 - Collection: `tasks`
 
-## 8. Infrastructure Monitoring
-
-Prometheus and Grafana are configured separately on the Monitoring-Server.
-
-Node Exporter is installed on seven infrastructure hosts:
-
-1. Monitoring-Server
-2. Jenkins-Machine
-3. SonarQube-Server
-4. K8S-Workstation
-5. Kubernetes Control Plane
-6. Kubernetes Worker 1
-7. Kubernetes Worker 2
-
-Prometheus collects its own metrics and scrapes all seven Node Exporter endpoints.
-
-**Total targets:** 8
-
-Grafana uses Prometheus as its data source and displays the Node Exporter Full dashboard (ID: `1860`).
-
-Metrics include CPU, memory, disk, network, system load and uptime.
-
-Monitoring is limited to Linux host-level metrics; Kubernetes pod-level and application log monitoring are not included in this implementation.
-
 ## 9. Final Project Flow
 
 ```text
@@ -166,6 +141,4 @@ Code Analysis and Security Scanning
         v
       MongoDB
 
-Infrastructure Monitoring:
-Node Exporter → Prometheus → Grafana
 ```
