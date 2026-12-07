@@ -4,7 +4,7 @@
 
 This project focuses on deploying a 3-Tier To-Do application on AWS using Kubernetes and implementing a DevSecOps workflow.
 
-The infrastructure includes Jenkins-based CI/CD pipelines, automated security scanning, containerized application deployment, and infrastructure monitoring.
+The infrastructure includes Jenkins-based CI/CD pipelines, automated security scanning, containerized application deployment.
 
 The application consists of three components:
 
