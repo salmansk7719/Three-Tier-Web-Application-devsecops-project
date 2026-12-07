@@ -20,7 +20,6 @@ Four EC2 instances are used for different responsibilities:
 | Jenkins-Machine | CI/CD pipeline execution |
 | SonarQube-Server | Source code analysis |
 | K8S-Workstation | Kubernetes cluster management using KOPS |
-| Monitoring-Server | Prometheus and Grafana |
 
 ## 2. CI/CD and Security Architecture
 
@@ -88,17 +87,3 @@ The application follows this request flow:
 **Backend API URL:**
 
 `http://<NODE-PUBLIC-IP>:30002/api/tasks`
-
-## 6. Monitoring Architecture
-
-Prometheus and Grafana are configured on a separate Monitoring EC2 instance.
-
-- **Node Exporter:** Exposes Linux host metrics.
-- **Prometheus:** Collects metrics from seven Node Exporter endpoints and its own endpoint.
-- **Grafana:** Visualizes the collected metrics.
-
-Total Prometheus targets: **8**
-
-The Grafana Node Exporter Full dashboard (ID `1860`) displays CPU, memory, disk, network, system load and uptime metrics.
-
-This architecture covers infrastructure-level monitoring, not Kubernetes pod-level or application log monitoring.
